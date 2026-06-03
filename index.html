@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <h1 class="app-title">Todo</h1>
+        <p class="app-subtitle">오늘 할 일을 정리하세요</p>
+      </header>
+
+      <section class="weekly-navigation" aria-label="주간 날짜 이동">
+        <div class="week-header">
+          <button type="button" id="prevWeekBtn" class="btn-icon" aria-label="이전 주">&lt;</button>
+          <span id="currentMonthDisplay" class="current-month"></span>
+          <button type="button" id="nextWeekBtn" class="btn-icon" aria-label="다음 주">&gt;</button>
+        </div>
+        <div id="weeklyCalendar" class="weekly-calendar">
+          <!-- JS로 요일 버튼이 렌더링됨 -->
+        </div>
+      </section>
+
+      <section class="todo-panel">
+        <form id="todoForm" class="todo-form" autocomplete="off">
+          <input
+            id="todoInput"
+            class="todo-input"
+            type="text"
+            placeholder="할 일을 입력하세요"
+            aria-label="할 일 입력"
+          />
+          <button type="submit" class="btn btn-primary">추가</button>
+        </form>
+
+        <p id="formMessage" class="form-message" role="alert" hidden></p>
+
+        <!-- 상태별 필터 탭 -->
+        <div class="filter-tabs" role="tablist" aria-label="할 일 필터">
+          <button
+            type="button"
+            class="filter-tab is-active"
+            data-filter="all"
+            role="tab"
+            aria-selected="true"
+          >
+            전체
+          </button>
+          <button
+            type="button"
+            class="filter-tab"
+            data-filter="active"
+            role="tab"
+            aria-selected="false"
+          >
+            진행 중
+          </button>
+          <button
+            type="button"
+            class="filter-tab"
+            data-filter="completed"
+            role="tab"
+            aria-selected="false"
+          >
+            완료
+          </button>
+        </div>
+
+        <p id="emptyState" class="empty-state" hidden>
+          아직 할 일이 없습니다. 위에서 추가해 보세요.
+        </p>
+
+        <ul id="todoList" class="todo-list" aria-label="할 일 목록"></ul>
+      </section>
+    </main>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
